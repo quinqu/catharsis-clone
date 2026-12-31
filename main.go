@@ -105,7 +105,7 @@ func (s *AuthServer) HandleLogin(w http.ResponseWriter, r *http.Request) {
 	authURL := s.config.AuthCodeURL(state, oauth2.AccessTypeOffline)
 
 	log.Printf("Generated state: %s", state)
-	log.Printf("Redirecting to Spotify auth URL")
+	log.Printf("Redirecting to Spotify auth URL %s", authURL)
 
 	http.Redirect(w, r, authURL, http.StatusTemporaryRedirect)
 }

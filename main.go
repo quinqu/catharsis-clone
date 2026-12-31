@@ -764,7 +764,6 @@ func (s *AuthServer) exchangeCodeForToken(code string) (*TokenResponse, error) {
 		return nil, fmt.Errorf("reading response: %w", err)
 	}
 
-	fmt.Println("!!!!! scscsc")
 	fmt.Println(string(body))
 
 	// Check for non-200 status
@@ -973,7 +972,7 @@ func main() {
 	fmt.Println("╔════════════════════════════════════════════════════════════╗")
 	fmt.Println("║                   CATHARSIS CLONE SERVER                   ║")
 	fmt.Println("╚════════════════════════════════════════════════════════════╝")
-	fmt.Printf("\n🌐 Server running at: https://localhost:%s\n", config.Port)
+	fmt.Printf("\n🌐 Server running at: http://localhost:%s\n", config.Port)
 
 	// Start server
 	log.Fatal(http.ListenAndServe(":"+config.Port /*"cert.pem", "key.pem",*/, nil))
